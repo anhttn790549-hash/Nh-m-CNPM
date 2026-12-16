@@ -11,7 +11,7 @@ Nội dung thực hiện dựa trên tài liệu *Odoo 19 ERP Docker Custom Modu
 | 1 | Hồ Quốc Khương | 091207007303 | `@khuongvnpq10` |
 | 2 | Quỳnh Như | 079306000069| `@QuynhNhu201206` |
 | 3 | Nguyễn Duy Thiên | 092207005877 |  |
-| 4 | Trần Trọng Nhật Anh |079207040549 | *anhttn790549-hash* |
+| 4 | Trần Trọng Nhật Anh |079207040549 | `@anhttn790549-hash` |
 | 5 | Bùi Nhật Anh |075207021200 | *(Điền GitHub)* |
 
 ---
