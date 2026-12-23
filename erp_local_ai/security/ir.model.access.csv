@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_collection_user,ai.collection.user,model_ai_collection,group_ai_user,1,0,0,0
+access_ai_collection_manager,ai.collection.manager,model_ai_collection,group_ai_manager,1,1,1,1
+access_ai_document_user,ai.document.user,model_ai_document,group_ai_user,1,0,0,0
+access_ai_document_manager,ai.document.manager,model_ai_document,group_ai_manager,1,1,1,1
+access_ai_chunk_user,ai.chunk.user,model_ai_chunk,group_ai_user,1,0,0,0
+access_ai_chunk_manager,ai.chunk.manager,model_ai_chunk,group_ai_manager,1,1,1,1
+access_ai_job_user,ai.job.user,model_ai_job,group_ai_user,0,0,0,0
+access_ai_job_manager,ai.job.manager,model_ai_job,group_ai_manager,1,1,1,1
+access_ai_chat_user,ai.chat.user,model_ai_chat,group_ai_user,1,1,1,1
+access_ai_chat_manager,ai.chat.manager,model_ai_chat,group_ai_manager,1,1,1,1
