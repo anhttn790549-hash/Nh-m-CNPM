@@ -1,0 +1,9 @@
+transformers
+peft
+datasets
+accelerate
+torch
+lm-format-enforcer
+lightgbm
+scikit-learn
+pandas
