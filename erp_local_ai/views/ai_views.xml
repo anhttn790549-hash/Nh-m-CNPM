@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ======================== AI COLLECTION VIEWS ======================== -->
+    <record id="view_ai_collection_list" model="ir.ui.view">
+        <field name="name">ai.collection.list</field>
+        <field name="model">ai.collection</field>
+        <field name="arch" type="xml">
+            <list string="Bộ sưu tập tài liệu">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="version"/>
+                <field name="project_id" optional="show"/>
+                <field name="allowed_group_ids" widget="many2many_tags"/>
+                <field name="document_count"/>
+                <field name="indexed_document_count"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ai_collection_form" model="ir.ui.view">
+        <field name="name">ai.collection.form</field>
+        <field name="model">ai.collection</field>
+        <field name="arch" type="xml">
+            <form string="Bộ sưu tập tài liệu">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_documents"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-file-text-o">
+                            <field name="document_count" widget="statinfo" string="Tài liệu"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Ví dụ: Tài liệu dự án ERP"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code" placeholder="ERP-DOCS"/>
+                            <field name="version"/>
+                            <field name="project_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="allowed_group_ids" widget="many2many_tags"/>
+                            <field name="indexed_document_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Mô tả">
+                        <field name="description" nolabel="1" placeholder="Mô tả phạm vi nội dung của bộ sưu tập..."/>
+                    </group>
+                    <notebook>
+                        <page string="Tài liệu (.md)" name="documents">
+                            <field name="document_ids">
+                                <list string="Tài liệu">
+                                    <field name="name"/>
+                                    <field name="file_name"/>
+                                    <field name="version"/>
+                                    <field name="chunk_count"/>
+                                    <field name="state"
+                                           widget="badge"
+                                           decoration-info="state == 'queued'"
+                                           decoration-success="state == 'indexed'"
+                                           decoration-danger="state == 'error'"
+                                           decoration-muted="state == 'draft'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ai_collection_search" model="ir.ui.view">
+        <field name="name">ai.collection.search</field>
+        <field name="model">ai.collection</field>
+        <field name="arch" type="xml">
+            <search string="Tìm bộ sưu tập">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="project_id"/>
+                <filter string="Đang hoạt động" name="filter_active" domain="[('active', '=', True)]"/>
+                <filter string="Đã lưu trữ" name="filter_archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ai_collection" model="ir.actions.act_window">
+        <field name="name">Bộ sưu tập</field>
+        <field name="res_model">ai.collection</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ai_collection_search"/>
+    </record>
+
+    <!-- ======================== AI DOCUMENT VIEWS ======================== -->
+    <record id="view_ai_document_list" model="ir.ui.view">
+        <field name="name">ai.document.list</field>
+        <field name="model">ai.document</field>
+        <field name="arch" type="xml">
+            <list string="Tài liệu Markdown (.md)">
+                <field name="name"/>
+                <field name="file_name"/>
+                <field name="collection_id"/>
+                <field name="version"/>
+                <field name="chunk_count"/>
+                <field name="last_indexed_at" optional="show"/>
+                <field name="state"
+                       widget="badge"
+                       decoration-info="state == 'queued'"
+                       decoration-success="state == 'indexed'"
+                       decoration-danger="state == 'error'"
+                       decoration-muted="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ai_document_form" model="ir.ui.view">
+        <field name="name">ai.document.form</field>
+        <field name="model">ai.document</field>
+        <field name="arch" type="xml">
+            <form string="Tài liệu Markdown (.md)">
+                <header>
+                    <button name="action_queue_index"
+                            string="Đưa vào hàng đợi Index"
+                            type="object"
+                            class="btn-primary"
+                            groups="erp_local_ai.group_ai_manager"
+                            invisible="state == 'queued'"/>
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,queued,indexed,error"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_chunks"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-cubes">
+                            <field name="chunk_count" widget="statinfo" string="Chunks"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Ví dụ: REQUIREMENTS.md"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="collection_id"/>
+                            <field name="version"/>
+                            <field name="file_name" invisible="1"/>
+                            <field name="file_data" filename="file_name"/>
+                        </group>
+                        <group>
+                            <field name="last_indexed_at" readonly="1"/>
+                            <field name="content_hash" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Nội dung Markdown" name="content">
+                            <field name="raw_content"
+                                   nolabel="1"
+                                   placeholder="Dán nội dung file Markdown (.md) hoặc tải file ở phía trên..."/>
+                        </page>
+                        <page string="Chunks" name="chunks">
+                            <field name="chunk_ids" readonly="1">
+                                <list string="Các đoạn trích">
+                                    <field name="chunk_index"/>
+                                    <field name="citation_key"/>
+                                    <field name="heading"/>
+                                    <field name="token_estimate"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Lịch sử Job"
+                              name="jobs"
+                              groups="erp_local_ai.group_ai_manager">
+                            <field name="job_ids" readonly="1">
+                                <list string="Background Jobs">
+                                    <field name="name"/>
+                                    <field name="state"
+                                           widget="badge"
+                                           decoration-muted="state == 'pending'"
+                                           decoration-info="state == 'running'"
+                                           decoration-success="state == 'done'"
+                                           decoration-danger="state == 'failed'"/>
+                                    <field name="attempts"/>
+                                    <field name="finished_at"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Thông tin lỗi"
+                              name="error"
+                              invisible="not last_error">
+                            <field name="last_error" readonly="1" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ai_document_search" model="ir.ui.view">
+        <field name="name">ai.document.search</field>
+        <field name="model">ai.document</field>
+        <field name="arch" type="xml">
+            <search string="Tìm tài liệu">
+                <field name="name"/>
+                <field name="file_name"/>
+                <field name="collection_id"/>
+                <filter string="Nháp" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Đang chờ index" name="filter_queued" domain="[('state', '=', 'queued')]"/>
+                <filter string="Đã index" name="filter_indexed" domain="[('state', '=', 'indexed')]"/>
+                <filter string="Lỗi" name="filter_error" domain="[('state', '=', 'error')]"/>
+                <separator string="Nhóm theo"/>
+                <group>
+                    <filter string="Bộ sưu tập" name="group_collection" context="{'group_by': 'collection_id'}"/>
+                    <filter string="Trạng thái" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ai_document" model="ir.actions.act_window">
+        <field name="name">Tài liệu (.md)</field>
+        <field name="res_model">ai.document</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ai_document_search"/>
+    </record>
+
+    <!-- ======================== AI CHUNK VIEWS ======================== -->
+    <record id="view_ai_chunk_list" model="ir.ui.view">
+        <field name="name">ai.chunk.list</field>
+        <field name="model">ai.chunk</field>
+        <field name="arch" type="xml">
+            <list string="Các đoạn trích (Chunks)" create="0" edit="0">
+                <field name="citation_key"/>
+                <field name="document_id"/>
+                <field name="collection_id" optional="show"/>
+                <field name="chunk_index"/>
+                <field name="heading"/>
+                <field name="token_estimate"/>
+                <field name="document_state"
+                       widget="badge"
+                       decoration-success="document_state == 'indexed'"
+                       decoration-info="document_state == 'queued'"
+                       decoration-danger="document_state == 'error'"
+                       decoration-muted="document_state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ai_chunk_form" model="ir.ui.view">
+        <field name="name">ai.chunk.form</field>
+        <field name="model">ai.chunk</field>
+        <field name="arch" type="xml">
+            <form string="Đoạn trích (Chunk)" create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="citation_key"/>
+                            <field name="document_id"/>
+                            <field name="collection_id"/>
+                            <field name="document_version"/>
+                        </group>
+                        <group>
+                            <field name="chunk_index"/>
+                            <field name="heading"/>
+                            <field name="token_estimate"/>
+                            <field name="document_state"/>
+                        </group>
+                    </group>
+                    <group string="Nội dung">
+                        <field name="content" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ai_chunk_search" model="ir.ui.view">
+        <field name="name">ai.chunk.search</field>
+        <field name="model">ai.chunk</field>
+        <field name="arch" type="xml">
+            <search string="Tìm chunk">
+                <field name="citation_key"/>
+                <field name="heading"/>
+                <field name="content"/>
+                <field name="document_id"/>
+                <field name="collection_id"/>
+                <filter string="Đã index" name="filter_indexed" domain="[('document_state', '=', 'indexed')]"/>
+                <separator string="Nhóm theo"/>
+                <group>
+                    <filter string="Tài liệu" name="group_document" context="{'group_by': 'document_id'}"/>
+                    <filter string="Bộ sưu tập" name="group_collection" context="{'group_by': 'collection_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ai_chunk" model="ir.actions.act_window">
+        <field name="name">Các đoạn trích (Chunks)</field>
+        <field name="res_model">ai.chunk</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ai_chunk_search"/>
+    </record>
+
+    <!-- ======================== AI CHAT VIEWS ======================== -->
+    <record id="view_ai_chat_list" model="ir.ui.view">
+        <field name="name">ai.chat.list</field>
+        <field name="model">ai.chat</field>
+        <field name="arch" type="xml">
+            <list string="Lịch sử hỏi đáp RAG">
+                <field name="name"/>
+                <field name="collection_id"/>
+                <field name="user_id"/>
+                <field name="model_used" optional="show"/>
+                <field name="used_fallback" optional="show"/>
+                <field name="verification_status"
+                       widget="badge"
+                       decoration-success="verification_status == 'supported'"
+                       decoration-warning="verification_status in ('pending_verifier', 'partial')"
+                       decoration-danger="verification_status == 'unsupported'"
+                       decoration-muted="verification_status in ('not_checked', 'abstained')"/>
+                <field name="asked_at" optional="show"/>
+                <field name="state"
+                       widget="badge"
+                       decoration-muted="state == 'draft'"
+                       decoration-success="state == 'answered'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ai_chat_form" model="ir.ui.view">
+        <field name="name">ai.chat.form</field>
+        <field name="model">ai.chat</field>
+        <field name="arch" type="xml">
+            <form string="Hỏi đáp RAG (Local Qwen 2.5)">
+                <header>
+                    <button name="action_ask"
+                            string="Gửi câu hỏi RAG"
+                            type="object"
+                            class="btn-primary"/>
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,answered"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="collection_id"
+                                   placeholder="Tất cả bộ sưu tập được phép đọc"/>
+                            <field name="top_k"/>
+                            <field name="user_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="verification_status"
+                                   widget="badge"
+                                   decoration-success="verification_status == 'supported'"
+                                   decoration-warning="verification_status in ('pending_verifier', 'partial')"
+                                   decoration-danger="verification_status == 'unsupported'"
+                                   decoration-muted="verification_status in ('not_checked', 'abstained')"/>
+                            <field name="model_used" readonly="1"/>
+                            <field name="used_fallback" readonly="1"/>
+                            <field name="asked_at" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Câu hỏi">
+                        <field name="question"
+                               nolabel="1"
+                               placeholder="Nhập câu hỏi cần tra cứu trên tài liệu Markdown (.md)..."/>
+                    </group>
+                    <group string="Câu trả lời" invisible="state == 'draft'">
+                        <field name="answer" nolabel="1" readonly="1"/>
+                    </group>
+                    <notebook invisible="state == 'draft'">
+                        <page string="Nguồn &amp; Trích dẫn" name="citations">
+                            <field name="citations" nolabel="1" readonly="1"/>
+                        </page>
+                        <page string="Chi tiết kiểm chứng (AI-AI-02)" name="verification">
+                            <field name="verification_note" nolabel="1" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ai_chat_search" model="ir.ui.view">
+        <field name="name">ai.chat.search</field>
+        <field name="model">ai.chat</field>
+        <field name="arch" type="xml">
+            <search string="Tìm câu hỏi">
+                <field name="question"/>
+                <field name="collection_id"/>
+                <field name="user_id"/>
+                <filter string="Đã trả lời" name="filter_answered" domain="[('state', '=', 'answered')]"/>
+                <filter string="Dùng fallback" name="filter_fallback" domain="[('used_fallback', '=', True)]"/>
+                <separator string="Nhóm theo"/>
+                <group>
+                    <filter string="Bộ sưu tập" name="group_collection" context="{'group_by': 'collection_id'}"/>
+                    <filter string="Trạng thái kiểm chứng" name="group_verification" context="{'group_by': 'verification_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ai_chat" model="ir.actions.act_window">
+        <field name="name">Hỏi đáp RAG</field>
+        <field name="res_model">ai.chat</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ai_chat_search"/>
+    </record>
+
+    <!-- ======================== AI JOB VIEWS ======================== -->
+    <record id="view_ai_job_list" model="ir.ui.view">
+        <field name="name">ai.job.list</field>
+        <field name="model">ai.job</field>
+        <field name="arch" type="xml">
+            <list string="Background Jobs">
+                <field name="name"/>
+                <field name="job_type"/>
+                <field name="document_id"/>
+                <field name="collection_id" optional="show"/>
+                <field name="requested_by_id" optional="show"/>
+                <field name="attempts"/>
+                <field name="started_at" optional="hide"/>
+                <field name="finished_at" optional="show"/>
+                <field name="state"
+                       widget="badge"
+                       decoration-muted="state == 'pending'"
+                       decoration-info="state == 'running'"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state == 'failed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ai_job_form" model="ir.ui.view">
+        <field name="name">ai.job.form</field>
+        <field name="model">ai.job</field>
+        <field name="arch" type="xml">
+            <form string="Background Job">
+                <header>
+                    <button name="action_run_now"
+                            string="Chạy ngay"
+                            type="object"
+                            class="btn-primary"
+                            groups="erp_local_ai.group_ai_manager"
+                            invisible="state not in ('pending', 'failed')"/>
+                    <button name="action_reset_pending"
+                            string="Đưa lại vào hàng đợi"
+                            type="object"
+                            groups="erp_local_ai.group_ai_manager"
+                            invisible="state != 'failed'"/>
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="pending,running,done,failed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="job_type"/>
+                            <field name="document_id"/>
+                            <field name="collection_id"/>
+                            <field name="target_version"/>
+                        </group>
+                        <group>
+                            <field name="requested_by_id"/>
+                            <field name="attempts"/>
+                            <field name="max_attempts"/>
+                            <field name="started_at"/>
+                            <field name="finished_at"/>
+                        </group>
+                    </group>
+                    <group string="Nhật ký xử lý">
+                        <field name="log_message" nolabel="1" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ai_job_search" model="ir.ui.view">
+        <field name="name">ai.job.search</field>
+        <field name="model">ai.job</field>
+        <field name="arch" type="xml">
+            <search string="Tìm Background Job">
+                <field name="name"/>
+                <field name="document_id"/>
+                <field name="collection_id"/>
+                <filter string="Đang chờ" name="filter_pending" domain="[('state', '=', 'pending')]"/>
+                <filter string="Đang chạy" name="filter_running" domain="[('state', '=', 'running')]"/>
+                <filter string="Hoàn tất" name="filter_done" domain="[('state', '=', 'done')]"/>
+                <filter string="Thất bại" name="filter_failed" domain="[('state', '=', 'failed')]"/>
+                <separator string="Nhóm theo"/>
+                <group>
+                    <filter string="Trạng thái" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Loại job" name="group_type" context="{'group_by': 'job_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ai_job" model="ir.actions.act_window">
+        <field name="name">Background Jobs</field>
+        <field name="res_model">ai.job</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_ai_job_search"/>
+    </record>
+
+    <!-- ======================== MENUS ======================== -->
+    <menuitem id="menu_ai_rag_root"
+              name="Local AI &amp; RAG"
+              sequence="80"
+              groups="erp_local_ai.group_ai_user"/>
+
+    <menuitem id="menu_ai_chat"
+              name="Hỏi đáp RAG"
+              parent="menu_ai_rag_root"
+              action="action_ai_chat"
+              sequence="10"
+              groups="erp_local_ai.group_ai_user"/>
+
+    <menuitem id="menu_ai_document"
+              name="Tài liệu (.md)"
+              parent="menu_ai_rag_root"
+              action="action_ai_document"
+              sequence="20"
+              groups="erp_local_ai.group_ai_user"/>
+
+    <menuitem id="menu_ai_collection"
+              name="Bộ sưu tập"
+              parent="menu_ai_rag_root"
+              action="action_ai_collection"
+              sequence="30"
+              groups="erp_local_ai.group_ai_user"/>
+
+    <menuitem id="menu_ai_chunk"
+              name="Các đoạn trích (Chunks)"
+              parent="menu_ai_rag_root"
+              action="action_ai_chunk"
+              sequence="40"
+              groups="erp_local_ai.group_ai_manager"/>
+
+    <menuitem id="menu_ai_job"
+              name="Background Jobs"
+              parent="menu_ai_rag_root"
+              action="action_ai_job"
+              sequence="50"
+              groups="erp_local_ai.group_ai_manager"/>
+</odoo>
