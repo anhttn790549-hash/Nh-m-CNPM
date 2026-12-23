@@ -1,0 +1,6 @@
+{"claim": "Đơn nghỉ phép phải do giám đốc ký tay.", "evidence": "Trưởng bộ phận duyệt đơn nghỉ phép trực tuyến trên Odoo.", "label": 0}
+{"claim": "Nhân viên được nghỉ 12 ngày/năm.", "evidence": "Thời gian làm việc từ thứ 2 đến thứ 6.", "label": 1}
+{"claim": "Odoo 19 dùng PostgreSQL 15.", "evidence": "Odoo 19 sử dụng PostgreSQL 15 làm hệ quản trị cơ sở dữ liệu.", "label": 2}
+{"claim": "Hệ thống dùng cơ sở dữ liệu MySQL.", "evidence": "Odoo 19 sử dụng PostgreSQL 15 làm hệ quản trị cơ sở dữ liệu.", "label": 0}
+{"claim": "Công ty hỗ trợ tiền ăn trưa.", "evidence": "Phòng IT nằm ở tầng 3 tòa nhà.", "label": 1}
+{"claim": "Có thể thêm trường mới bằng cách kế thừa sale.order.", "evidence": "Kế thừa model sale.order trong custom module để thêm trường dữ liệu.", "label": 2}

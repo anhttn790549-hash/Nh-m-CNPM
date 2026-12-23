@@ -1,0 +1,4 @@
+{"query": "Ai duyệt đơn nghỉ phép?", "passage": "Trưởng bộ phận duyệt đơn nghỉ phép trực tuyến trên Odoo.", "label": 1}
+{"query": "Ai duyệt đơn nghỉ phép?", "passage": "Lịch bảo trì máy lạnh văn phòng định kỳ.", "label": 0}
+{"query": "Hệ thống dùng database gì?", "passage": "Odoo 19 chạy trên nền PostgreSQL 15.", "label": 1}
+{"query": "Hệ thống dùng database gì?", "passage": "Danh sách nhà cung cấp văn phòng phẩm.", "label": 0}
