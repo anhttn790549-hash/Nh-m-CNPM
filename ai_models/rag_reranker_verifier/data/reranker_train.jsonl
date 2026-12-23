@@ -1,0 +1,6 @@
+{"query": "Quy trình duyệt đơn nghỉ phép trên Odoo", "passage": "Trưởng bộ phận duyệt đơn nghỉ phép trực tuyến trên Odoo.", "label": 1}
+{"query": "Quy trình duyệt đơn nghỉ phép trên Odoo", "passage": "Cấu hình máy in hóa đơn POS qua cổng USB.", "label": 0}
+{"query": "Cơ sở dữ liệu mặc định của Odoo 19", "passage": "Odoo 19 sử dụng PostgreSQL 15 làm hệ quản trị cơ sở dữ liệu.", "label": 1}
+{"query": "Cơ sở dữ liệu mặc định của Odoo 19", "passage": "Chính sách thưởng cuối năm cho phòng kinh doanh.", "label": 0}
+{"query": "Cách thêm trường mới vào đơn bán hàng", "passage": "Kế thừa model sale.order trong custom module để thêm trường dữ liệu.", "label": 1}
+{"query": "Cách thêm trường mới vào đơn bán hàng", "passage": "Hướng dẫn sao lưu email trên máy tính cá nhân.", "label": 0}
