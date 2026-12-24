@@ -5,7 +5,9 @@
     "category": "Services/Project",
     "license": "LGPL-3",
     "depends": ["base", "project"],
-    "data": [],
+    "data": [
+        "views/project_task_views.xml",
+    ],
     "installable": True,
     "application": False,
     "auto_install": False,
