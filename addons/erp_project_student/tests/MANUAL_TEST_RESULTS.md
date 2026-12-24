@@ -53,3 +53,41 @@ PRJ-AC-01 or PRJ-AC-03 is fully accepted.
 - Conflict notification: Not observed.
 - Result: INCONCLUSIVE
 - Follow-up: Verify server-side version checking.
+
+## OPTIMISTIC LOCKING IMPLEMENTATION
+
+Requirement: PRJ-RQ-CORE-03
+
+Current implementation:
+- Blocker version field: implemented.
+- Version displayed on task form: implemented.
+- Expected-version check method: implemented.
+- Server write-access check: added, pending test.
+
+Not yet implemented:
+- Atomic concurrency control.
+- Mandatory expected_version for all blocker updates.
+- UI integration with version-aware update.
+- Automated concurrent transaction tests.
+
+Status: IN PROGRESS
+
+Acceptance: NOT VERIFIED
+
+## SERVER-SIDE VERSION CHECK
+
+Requirement: PRJ-RQ-CORE-03
+
+Implementation:
+- Write access check.
+- Row lock using SELECT FOR UPDATE.
+- Expected-version comparison.
+- Version increment through ORM.
+
+Limitations:
+- Not yet tested with concurrent transactions.
+- Standard task form still writes blocker fields directly.
+- Version-aware UI not yet implemented.
+
+Status: IN PROGRESS
+Acceptance: NOT VERIFIED

@@ -33,6 +33,52 @@ class ProjectTask(models.Model):
         copy=False,
     )
 
+    student_block_version = fields.Integer(
+        string="Phiên bản Blocker",
+        default=0,
+        readonly=True,
+        copy=False,
+    )
+
+    def action_update_student_blocker(
+        self,
+        expected_version,
+        blocked,
+        reason,
+        owner_id=False,
+    ):
+        self.ensure_one()
+        self.check_access("write")
+
+        self.env.cr.execute(
+            "SELECT id FROM project_task WHERE id = %s FOR UPDATE",
+            (self.id,),
+        )
+
+        self.invalidate_recordset(["student_block_version"])
+
+        current_version = self.student_block_version
+
+        if current_version != expected_version:
+            raise UserError(
+                "Dữ liệu vướng mắc đã được cập nhật. "
+                "Vui lòng tải lại nhiệm vụ trước khi sửa."
+            )
+
+        if blocked and not (reason or "").strip():
+            raise ValidationError(
+                "Bạn phải nhập nguyên nhân khi đánh dấu công việc có vướng mắc."
+            )
+
+        self.write({
+            "student_blocked": blocked,
+            "student_block_reason": reason,
+            "student_block_owner_id": owner_id,
+            "student_block_version": current_version + 1,
+        })
+
+        return True
+
     @api.constrains("student_blocked", "student_block_reason")
     def _check_student_block_reason(self):
         for task in self:

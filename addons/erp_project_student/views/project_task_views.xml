@@ -6,8 +6,16 @@
         <field name="inherit_id" ref="project.view_task_form2"/>
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="inside">
-                <group string="Thông tin kiểm tra nội bộ">
+                <group string="THÔNG TIN KIỂM TRA NỘI BỘ">
                     <field name="student_review_notes"/>
+                </group>
+
+                <group string="QUẢN LÝ VƯỚNG MẮC">
+                    <field name="student_blocked"/>
+                    <field name="student_block_reason"/>
+                    <field name="student_block_owner_id"/>
+                    <field name="student_blocked_since"/>
+                    <field name="student_block_version" readonly="1"/>
                 </group>
             </xpath>
         </field>
