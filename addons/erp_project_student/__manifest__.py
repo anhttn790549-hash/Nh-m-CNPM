@@ -4,10 +4,18 @@
     "summary": "Project management extensions for CNPM coursework",
     "category": "Services/Project",
     "license": "LGPL-3",
-    "depends": ["base", "project"],
+
+    "depends": [
+        "base",
+        "project",
+    ],
+
     "data": [
+        "security/ir.model.access.csv",
+        "views/student_blocker_wizard_views.xml",
         "views/project_task_views.xml",
     ],
+
     "installable": True,
     "application": False,
     "auto_install": False,

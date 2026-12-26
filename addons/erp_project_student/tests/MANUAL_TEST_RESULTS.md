@@ -91,3 +91,98 @@ Limitations:
 
 Status: IN PROGRESS
 Acceptance: NOT VERIFIED
+
+## TEST-VERSION-002
+
+- Requirement: PRJ-RQ-CORE-03
+- Actors: Administrator, Project Test Member
+- Record: TASK-A
+- Method: Two Wizards opened with the same initial version.
+- Initial blocker version: 1
+- Administrator update: SUCCESS
+- Version after first update: 2
+- Member stale update: REJECTED
+- Conflict notification: DISPLAYED
+- Final blocker version: 2
+- Final value: TEST-VERSION-002: Administrator cập nhật trước.
+- Result: PASS
+
+### Limitations
+
+- Verified through two browser sessions.
+- Concurrent database transactions not yet tested.
+- Direct ORM writes outside Wizard still require review.
+- PRJ-AC-03 remains NOT VERIFIED.
+
+## TEST-ORM-001
+
+- Requirement: PRJ-RQ-CORE-03
+- Record: TASK-ORM-001
+- Task ID: 9
+- Initial blocker version: 0
+- Method: Direct ORM write to blocker fields.
+- Write result: SUCCESS
+- Final blocker version: 0
+- Rollback: COMPLETED
+- Result: FAIL (VERSION CHECK BYPASS)
+
+### Finding
+
+Direct `project.task.write()` can update blocker fields without
+providing `expected_version`.
+
+The blocker version is not incremented by this path.
+
+### Required Fix
+
+- Enforce expected-version validation for blocker updates.
+- Lock the task record before checking the version.
+- Increment the version atomically.
+- Preserve native Task updates that do not modify blocker fields.
+
+## TEST-WIZARD-002
+
+- Requirement: PRJ-RQ-CORE-03
+- Record: TASK-A
+- Method: Update blocker through Wizard after direct ORM write protection.
+- Initial blocker version: 2
+- Final blocker version: 3
+- Final reason: TEST-WIZARD-002: Wizard hoạt động sau khi bảo vệ ORM.
+- Update result: SUCCESS
+- Chatter tracking: RECORDED
+- Blocked timestamp: PRESERVED
+- Native task stage: UNCHANGED
+- Result: PASS
+
+### Remaining limitations
+
+- Concurrent database transactions have not been tested.
+- Other privileged write paths require review.
+- PRJ-AC-03 remains NOT VERIFIED.
+
+## AUTOMATED TEST RESULTS
+
+- Requirement: PRJ-RQ-CORE-03
+- Environment: Odoo 19.0
+- Database: CNPM_Project_Test_Auto
+- Module: erp_project_student
+- Test class: TestStudentBlocker
+- Executed test cases: 5
+- Failed: 0
+- Errors: 0
+- Result: PASS
+
+### Coverage
+
+- Blocker requires a reason.
+- Direct ORM write protection.
+- Wizard updates blocker.
+- Blocker version increment.
+- Stale version rejection.
+- Native Task update remains functional.
+
+### Limitations
+
+- Concurrent database transactions not yet tested.
+- Privileged write paths require additional review.
+- PRJ-AC-03 remains NOT VERIFIED.
