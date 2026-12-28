@@ -186,3 +186,53 @@ The blocker version is not incremented by this path.
 - Concurrent database transactions not yet tested.
 - Privileged write paths require additional review.
 - PRJ-AC-03 remains NOT VERIFIED.
+
+## AUTOMATED REGRESSION TEST - VERSION CONFLICT
+
+- Requirement: PRJ-RQ-CORE-03
+- Database: CNPM_Project_Test_Auto
+- Module: erp_project_student
+- Automated test cases executed: 6
+- Failed: 0
+- Errors: 0
+- Result: PASS
+
+### Scope
+
+- Existing blocker tests remain passing.
+- Sequential stale-version rejection test passes.
+- True concurrent database transactions are not yet tested.
+
+### Acceptance
+
+PRJ-AC-03: NOT VERIFIED
+
+## CONCURRENT TRANSACTION TEST - VERIFIED
+
+Requirement: PRJ-RQ-CORE-03
+
+Environment:
+- Odoo 19.0
+- Database: CNPM_Project_Test_Auto
+
+### Execution
+
+- Transaction A: COMMITTED
+- Transaction B: SerializationFailure
+- SQLSTATE: 40001
+- Final blocker version: 1
+- Final blocker reason: Transaction A update
+- Concurrent overwrite: NOT OBSERVED
+- Cleanup: COMPLETED
+
+### Result
+
+PASS - The tested concurrent update did not overwrite
+the committed update from Transaction A.
+
+### Limitations
+
+- Verified for one concurrent-update scenario.
+- Additional concurrency and retry cases remain.
+- Privileged write paths require review.
+- PRJ-AC-03 remains NOT VERIFIED.
