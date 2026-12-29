@@ -1,5 +1,5 @@
 from odoo import Command
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests.common import TransactionCase
 
 
@@ -81,3 +81,38 @@ class TestBlockerAccess(TransactionCase):
 
         with self.assertRaises(AccessError):
             task.action_open_student_blocker_wizard()
+
+    def test_04_sudo_cannot_bypass_blocker_write_guard(self):
+        """Direct blocker write must be rejected even with sudo."""
+
+        task = self.task.sudo()
+        initial_version = task.student_block_version
+
+        with self.assertRaises(UserError):
+            task.write({
+                "student_blocked": True,
+                "student_block_reason": "Sudo bypass attempt",
+            })
+
+        task.invalidate_recordset()
+
+        self.assertFalse(task.student_blocked)
+        self.assertEqual(
+            task.student_block_version,
+            initial_version,
+        )
+
+    def test_05_sudo_can_update_normal_task_field(self):
+        """Sudo must not break ordinary task updates."""
+
+        task = self.task.sudo()
+
+        result = task.write({
+            "name": "TEST-ACCESS-TASK-SUDO-UPDATED",
+        })
+
+        self.assertTrue(result)
+        self.assertEqual(
+            task.name,
+            "TEST-ACCESS-TASK-SUDO-UPDATED",
+        )

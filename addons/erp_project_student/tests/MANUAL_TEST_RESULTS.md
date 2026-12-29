@@ -264,3 +264,26 @@ Summary:
 - Privileged write paths require additional review.
 - Direct URL access and report export require separate coverage.
 - PRJ-AC-03 remains NOT VERIFIED.
+
+## PRIVILEGED WRITE TESTS
+
+Requirement: PRJ-RQ-CORE-03
+
+Environment:
+- Odoo 19.0
+- Database: CNPM_Project_Test_Auto
+
+Results:
+- TEST-SUDO-001: Direct blocker write using sudo is rejected - PASS
+- TEST-SUDO-002: Normal task write using sudo succeeds - PASS
+
+Regression:
+- Total executed tests: 11
+- Failed: 0
+- Errors: 0
+- Result: PASS
+
+Limitations:
+- Other privileged write paths require review.
+- Full business-role authorization remains subject to G0.
+- PRJ-AC-03 remains NOT VERIFIED.
