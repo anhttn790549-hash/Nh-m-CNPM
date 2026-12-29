@@ -236,3 +236,31 @@ the committed update from Transaction A.
 - Additional concurrency and retry cases remain.
 - Privileged write paths require review.
 - PRJ-AC-03 remains NOT VERIFIED.
+
+## AUTOMATED BLOCKER ACCESS TESTS
+
+Requirement: PRJ-RQ-CORE-03
+
+Environment:
+- Odoo: 19.0
+- Database: CNPM_Project_Test_Auto
+
+### Results
+
+- TEST-ACCESS-001: Administrator updates blocker - PASS
+- TEST-ACCESS-002: User without task write access denied - PASS
+- TEST-ACCESS-003: User without task write access cannot open wizard - PASS
+
+Summary:
+- Executed: 3 tests
+- Failed: 0
+- Errors: 0
+- Result: PASS
+
+### Limitations
+
+- Verified using automated test users.
+- Project record-rule restrictions were observed.
+- Privileged write paths require additional review.
+- Direct URL access and report export require separate coverage.
+- PRJ-AC-03 remains NOT VERIFIED.
