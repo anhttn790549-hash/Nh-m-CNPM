@@ -14,6 +14,7 @@
         "security/ir.model.access.csv",
         "views/student_blocker_wizard_views.xml",
         "views/project_task_views.xml",
+        "views/project_milestone_acceptance_views.xml",
     ],
 
     "installable": True,

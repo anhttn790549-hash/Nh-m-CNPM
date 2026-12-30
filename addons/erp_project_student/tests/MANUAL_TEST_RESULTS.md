@@ -287,3 +287,35 @@ Limitations:
 - Other privileged write paths require review.
 - Full business-role authorization remains subject to G0.
 - PRJ-AC-03 remains NOT VERIFIED.
+
+## MF-04 MILESTONE ACCEPTANCE TESTS
+
+Requirement: PRJ-RQ-CORE-04
+
+Environment:
+- Odoo: 19.0
+- Database: CNPM_Project_Test_Auto
+
+### Automated Results
+
+- MF04-TEST-001: Create acceptance as draft - PASS
+- MF04-TEST-002: Link project and milestone - PASS
+- MF04-TEST-003: Reject missing evidence - PASS
+- MF04-TEST-004: Reject missing evidence version - PASS
+- MF04-TEST-005: Submit with required sample data - PASS
+
+Summary:
+- Executed: 5
+- Failed: 0
+- Errors: 0
+- Result: PASS
+
+### Remaining Work
+
+- Attach actual evidence files.
+- Preserve evidence document versions.
+- Check required tasks before acceptance.
+- Implement reviewer authorization after G0.
+- Implement accept/return decisions with audit history.
+
+PRJ-AC-04: NOT VERIFIED
