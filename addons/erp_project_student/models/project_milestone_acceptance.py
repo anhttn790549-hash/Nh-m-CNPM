@@ -8,9 +8,7 @@ class ProjectMilestoneAcceptance(models.Model):
     _inherit = ["mail.thread"]
     _order = "id desc"
 
-    # ==================================================
-    # 1. THONG TIN HO SO NGHIEM THU
-    # ==================================================
+    # 1. Thong tin ho so
 
     name = fields.Char(
         string="Tên hồ sơ nghiệm thu",
@@ -34,18 +32,14 @@ class ProjectMilestoneAcceptance(models.Model):
         readonly=True,
     )
 
-    # ==================================================
-    # 2. TIEU CHI NGHIEM THU
-    # ==================================================
+    # 2. Tieu chi nghiem thu
 
     acceptance_criteria = fields.Text(
         string="Tiêu chí nghiệm thu",
         required=True,
     )
 
-    # ==================================================
-    # 3. MINH CHUNG NGHIEM THU
-    # ==================================================
+    # 3. Minh chung nghiem thu
 
     evidence_description = fields.Text(
         string="Mô tả minh chứng",
@@ -64,18 +58,14 @@ class ProjectMilestoneAcceptance(models.Model):
         copy=False,
     )
 
-    # ==================================================
-    # 4. NGUOI NGHIEM THU
-    # ==================================================
+    # 4. Nguoi nghiem thu
 
     reviewer_id = fields.Many2one(
         "res.users",
         string="Người nghiệm thu dự kiến",
     )
 
-    # ==================================================
-    # 5. TRANG THAI NGHIEM THU
-    # ==================================================
+    # 5. Trang thai
 
     state = fields.Selection(
         [
@@ -94,32 +84,34 @@ class ProjectMilestoneAcceptance(models.Model):
         string="Ghi chú nghiệm thu",
     )
 
-    # ==================================================
-    # 6. GUI DE NGHI NGHIEM THU
-    # ==================================================
+    # 6. Gui de nghi nghiem thu
 
     def action_submit(self):
         for record in self:
 
-            if not (
-                record.acceptance_criteria or ""
-            ).strip():
+            if record.state != "draft":
+                raise ValidationError(
+                    "Chỉ hồ sơ ở trạng thái Nháp mới được gửi."
+                )
+
+            if not (record.acceptance_criteria or "").strip():
                 raise ValidationError(
                     "Phải có tiêu chí nghiệm thu."
                 )
 
-            if not (
-                record.evidence_description or ""
-            ).strip():
+            if not (record.evidence_description or "").strip():
                 raise ValidationError(
-                    "Phải mô tả minh chứng trước khi đề nghị nghiệm thu."
+                    "Phải mô tả minh chứng."
                 )
 
-            if not (
-                record.evidence_version or ""
-            ).strip():
+            if not (record.evidence_version or "").strip():
                 raise ValidationError(
                     "Phải ghi phiên bản minh chứng."
+                )
+
+            if not record.evidence_attachment_ids:
+                raise ValidationError(
+                    "Phải đính kèm ít nhất một file minh chứng."
                 )
 
             record.state = "submitted"

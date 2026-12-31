@@ -349,3 +349,32 @@ Environment:
 - Acceptance/return decisions
 
 PRJ-AC-04: NOT VERIFIED
+
+## MF04-SEC-01 - Evidence Attachment Validation
+
+Environment:
+- Odoo 19
+- Database: CNPM_Project_Test_Auto
+
+### Automated Test Results
+
+- Reject submission without attachment: PASS
+- Submit with valid attachment: PASS
+- Reject repeated submission: PASS
+- Previous acceptance tests: PASS
+- Module regression: PASS
+
+### Regression Summary
+
+- Failed: 0
+- Errors: 0
+- Confirmed test result: 18 tests
+
+### Remaining Work
+
+- Attachment access control
+- Evidence version locking
+- Reviewer authorization
+- Accept/return workflow
+
+PRJ-AC-04: NOT VERIFIED
