@@ -407,3 +407,34 @@ Environment:
 - Accept/return workflow
 
 PRJ-AC-04: NOT VERIFIED
+
+## MF04-SEC-03A - Attachment Content Protection
+
+Environment:
+- Odoo: 19
+- Database: CNPM_Project_Test_Auto
+
+### Automated Results
+
+- Draft attachment can be edited: PASS
+- Submitted attachment content modification rejected: PASS
+- Submitted attachment deletion rejected: PASS
+- Submitted attachment rename rejected: PASS
+- Submitted attachment public access rejected: PASS
+- Unrelated attachment can be edited: PASS
+
+### Summary
+
+- Executed: 6
+- Failed: 0
+- Errors: 0
+- Result: PASS
+
+### Remaining
+
+- Reviewer authorization
+- Accept/return workflow
+- Attachment access review
+- Evidence version audit
+
+PRJ-AC-04: NOT VERIFIED
