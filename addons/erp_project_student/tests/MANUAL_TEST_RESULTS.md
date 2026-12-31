@@ -319,3 +319,33 @@ Summary:
 - Implement accept/return decisions with audit history.
 
 PRJ-AC-04: NOT VERIFIED
+
+## MF-04 - Milestone Acceptance Evidence
+
+Environment:
+- Odoo 19
+- Database: CNPM_Project_Test_Auto
+
+### Manual Tests
+
+| Test ID | Scenario | Result |
+|---|---|---|
+| MF04-MAN-001 | Create acceptance record | PENDING |
+| MF04-MAN-002 | Upload evidence attachment | PENDING |
+| MF04-MAN-003 | Submit acceptance request | PENDING |
+| MF04-MAN-004 | Reopen and verify attachment | PENDING |
+
+### Automated Tests
+
+- Result: PENDING
+- Failed: PENDING
+- Errors: PENDING
+
+### Remaining
+
+- Attachment access control
+- Evidence version protection
+- Reviewer authorization
+- Acceptance/return decisions
+
+PRJ-AC-04: NOT VERIFIED
