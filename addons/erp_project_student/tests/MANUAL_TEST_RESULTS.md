@@ -378,3 +378,32 @@ Environment:
 - Accept/return workflow
 
 PRJ-AC-04: NOT VERIFIED
+
+## MF04-SEC-02 - Evidence Locking
+
+Environment:
+- Odoo 19
+- Database: CNPM_Project_Test_Auto
+
+### Verification
+
+- Lock evidence description after submission: PENDING
+- Lock evidence version after submission: PENDING
+- Lock attachment relationship after submission: PENDING
+- Reject return to draft: PENDING
+- Reject direct submission without evidence: PENDING
+- Allow draft evidence updates: PENDING
+
+### Automated Tests
+
+- MF-04 test count: PENDING
+- Failed: PENDING
+- Errors: PENDING
+
+### Remaining
+
+- Direct ir.attachment modification protection
+- Reviewer authorization
+- Accept/return workflow
+
+PRJ-AC-04: NOT VERIFIED

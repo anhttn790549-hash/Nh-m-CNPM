@@ -84,16 +84,10 @@ class ProjectMilestoneAcceptance(models.Model):
         string="Ghi chú nghiệm thu",
     )
 
-    # 6. Gui de nghi nghiem thu
+    # 6. Kiem tra du lieu truoc khi gui
 
-    def action_submit(self):
+    def _check_submit_requirements(self):
         for record in self:
-
-            if record.state != "draft":
-                raise ValidationError(
-                    "Chỉ hồ sơ ở trạng thái Nháp mới được gửi."
-                )
-
             if not (record.acceptance_criteria or "").strip():
                 raise ValidationError(
                     "Phải có tiêu chí nghiệm thu."
@@ -114,6 +108,55 @@ class ProjectMilestoneAcceptance(models.Model):
                     "Phải đính kèm ít nhất một file minh chứng."
                 )
 
-            record.state = "submitted"
+    # 7. Bao ve du lieu tai tang ORM
+
+    def write(self, vals):
+        protected_fields = {
+            "evidence_description",
+            "evidence_version",
+            "evidence_attachment_ids",
+            "acceptance_criteria",
+            "milestone_id",
+        }
+
+        for record in self:
+            if record.state != "draft":
+                if protected_fields.intersection(vals):
+                    raise ValidationError(
+                        "Không được chỉnh sửa nội dung nghiệm thu "
+                        "sau khi đã gửi đề nghị."
+                    )
+
+                if "state" in vals:
+                    raise ValidationError(
+                        "Không được tự ý thay đổi trạng thái "
+                        "hồ sơ đã gửi."
+                    )
+
+            if "state" in vals:
+                if vals["state"] != "submitted":
+                    raise ValidationError(
+                        "Chuyển trạng thái này chưa được hỗ trợ."
+                    )
+
+                if record.state != "draft":
+                    raise ValidationError(
+                        "Chỉ hồ sơ Nháp mới được gửi nghiệm thu."
+                    )
+
+                if protected_fields.intersection(vals):
+                    raise ValidationError(
+                        "Hãy lưu minh chứng trước khi gửi nghiệm thu."
+                    )
+
+                record._check_submit_requirements()
+
+        return super().write(vals)
+
+    # 8. Gui de nghi nghiem thu
+
+    def action_submit(self):
+        for record in self:
+            record.write({"state": "submitted"})
 
         return True
