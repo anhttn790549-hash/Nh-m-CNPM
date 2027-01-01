@@ -438,3 +438,36 @@ Environment:
 - Evidence version audit
 
 PRJ-AC-04: NOT VERIFIED
+
+## MF04-SEC-03B - Reviewer Authorization
+
+Environment:
+- Odoo: 19
+- Database: CNPM_Project_Test_Auto
+
+### Reviewer Tests
+
+- Reviewer can accept submitted acceptance: PASS
+- Reviewer can return with reason: PASS
+- Return without reason rejected: PASS
+- Creator self-approval rejected: PASS
+- Draft acceptance cannot be approved: PASS
+- Repeated approval rejected: PASS
+- Direct state change rejected: PASS
+- Reviewer evidence modification rejected: PASS
+- Review note locked after decision: PASS
+
+### Automated Results
+
+- Reviewer tests: PASS
+- Module regression: PASS
+- Failed: PASS
+- Errors: PASS
+
+### Remaining
+
+- Confirm G0 reviewer authorization policy
+- Attachment read/download access review
+- Full PRJ-AC-04 acceptance verification
+
+PRJ-AC-04: NOT VERIFIED
