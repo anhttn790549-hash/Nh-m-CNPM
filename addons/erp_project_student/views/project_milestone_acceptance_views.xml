@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- 1. LIST VIEW -->
+
+    <record id="view_student_milestone_acceptance_list"
+            model="ir.ui.view">
+
+        <field name="name">student.milestone.acceptance.list</field>
+        <field name="model">student.milestone.acceptance</field>
+
+        <field name="arch" type="xml">
+            <list string="Hồ sơ nghiệm thu">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="milestone_id"/>
+                <field name="reviewer_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 2. FORM VIEW -->
+
+    <record id="view_student_milestone_acceptance_form"
+            model="ir.ui.view">
+
+        <field name="name">student.milestone.acceptance.form</field>
+        <field name="model">student.milestone.acceptance</field>
+
+        <field name="arch" type="xml">
+
+            <form string="Hồ sơ nghiệm thu">
+
+                <header>
+
+                    <button
+                        name="action_submit"
+                        string="Đề nghị nghiệm thu"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                    />
+
+                    <button
+                        name="action_accept"
+                        string="Chấp nhận"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'submitted'"
+                    />
+
+                    <button
+                        name="action_return"
+                        string="Trả lại"
+                        type="object"
+                        invisible="state != 'submitted'"
+                    />
+
+                    <field
+                        name="state"
+                        widget="statusbar"
+                    />
+
+                </header>
+
+                <sheet>
+
+                    <group string="Thông tin hồ sơ">
+                        <field name="name"/>
+                        <field name="milestone_id"/>
+                        <field name="project_id" readonly="1"/>
+                        <field
+                            name="reviewer_id"
+                            readonly="state != 'draft'"
+                        />
+                    </group>
+
+                    <group string="Tiêu chí nghiệm thu">
+                        <field
+                            name="acceptance_criteria"
+                            readonly="state != 'draft'"
+                        />
+                    </group>
+
+                    <group string="Minh chứng nghiệm thu">
+
+                        <field
+                            name="evidence_description"
+                            readonly="state != 'draft'"
+                        />
+
+                        <field
+                            name="evidence_version"
+                            readonly="state != 'draft'"
+                        />
+
+                        <field
+                            name="evidence_attachment_ids"
+                            widget="many2many_binary"
+                            readonly="state != 'draft'"
+                        />
+
+                    </group>
+
+                    <group string="Kết quả nghiệm thu">
+
+                        <field
+                            name="review_note"
+                            readonly="state in ('accepted', 'returned')"
+                        />
+
+                        <field
+                            name="reviewed_by_id"
+                            readonly="1"
+                        />
+
+                        <field
+                            name="reviewed_at"
+                            readonly="1"
+                        />
+
+                    </group>
+
+                </sheet>
+
+                <chatter/>
+
+            </form>
+
+        </field>
+    </record>
+
+    <!-- 3. WINDOW ACTION -->
+
+    <record id="action_student_milestone_acceptance"
+            model="ir.actions.act_window">
+
+        <field name="name">Hồ sơ nghiệm thu</field>
+        <field name="res_model">student.milestone.acceptance</field>
+        <field name="view_mode">list,form</field>
+
+    </record>
+
+    <!-- 4. ROOT MENU -->
+
+    <menuitem
+        id="menu_student_project_root"
+        name="Project Student"
+        sequence="90"
+        groups="base.group_system"
+    />
+
+    <!-- 5. ACCEPTANCE MENU -->
+
+    <menuitem
+        id="menu_student_milestone_acceptance"
+        name="Hồ sơ nghiệm thu"
+        parent="menu_student_project_root"
+        action="action_student_milestone_acceptance"
+        sequence="10"
+        groups="base.group_system"
+    />
+
+</odoo>
